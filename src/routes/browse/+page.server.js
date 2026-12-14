@@ -4,4 +4,6 @@ export async function load(){
         'SELECT*FROM `products`'
     );
     console.log(products)
+
+return {products};
 }
