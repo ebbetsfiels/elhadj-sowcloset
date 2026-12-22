@@ -1,9 +1,26 @@
 import {db} from '#lib/server/db.js'
-export async function load(){
-    const [products]=await db.query(
-        'SELECT*FROM `products`'
-    );
+export async function load({url}){
+    const q = url.searchParams.get('q')
+    const category=url.searchParams.get('category')
+    const sort=url.searchParams.get('sort');
+    
+    let sql='SELECT * FROM `products`WHERE 1 = 1';
+    const values=[];
+    if (q){
+        sql += ' AND `name` LIKE ?';
+        values.push('%'+q+'%');
+    }
+    if (category){
+        sql += ' AND `category_id` = ?';
+        values.push(category)
+    }
+    const [products]=await db.query( sql,values  );
     console.log(products)
+    const[categories]=await db.query(
+        'SELECT * FROM `categories`'
+    );
 
-return {products};
+
+
+return {products,categories,q,category};
 }

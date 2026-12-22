@@ -13,7 +13,13 @@ class="h-48 w-full object-cover"/>
 {/if}
 </figure>
 <div class="card-body">
-<h2 class="card-title">{product.name}</h2>
+<h2 class="card-title">
+<a href="/product/{product.id}"
+class="link link-hover">
+{product.name}
+</a>
+
+</h2>
 <p class="text-lg fond-bold">${product.price}</p>
 </div>
 </div>

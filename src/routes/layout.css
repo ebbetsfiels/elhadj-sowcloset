@@ -37,7 +37,7 @@ color-scheme: "dark";
 }
 
 @theme{
-    --font sans:"space Grotestesk variable",sans-serif;
+    --font-sans:"space Grotestesk variable",sans-serif;
     --font-heading:"VT323",monospace;
 }
-h1,h2,h3{font-family:var(--font-heading);letter spacing:0.02em;}
+h1,h2,h3{font-family:var(--font-heading);letter-spacing:0.02em;}
